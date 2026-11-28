@@ -32,6 +32,13 @@
         win.location.reload();
         return;
       }
+      if (size.get("safe")) {
+        // emulate iPhone safe areas: ?safe=47,34
+        const [top, bottom] = size.get("safe").split(",");
+        win.document.documentElement.style.setProperty("--safe-top", top + "px");
+        win.document.documentElement.style.setProperty("--safe-bottom", (bottom || 0) + "px");
+        win.fxWeb.shell.fitKeys();
+      }
       const actions = decodeURIComponent(location.hash.slice(1)).split(",").map((s) => s.trim()).filter(Boolean);
       const step = () => {
         const a = actions.shift();

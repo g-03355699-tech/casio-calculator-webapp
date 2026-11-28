@@ -9,60 +9,79 @@
   const W = window.CWMath;
   const F = window.CWFormat;
   const { Editor } = window.CWEditor;
-  const APP_VERSION = "2.0.0";
+  const APP_VERSION = "2.0.1";
   const STORE_KEY = "fxweb.v2";
   const esc = F.esc;
 
   // ------------------------------------------------------------------ icons
   const svg = (body, vb) => `<svg viewBox="${vb || "0 0 24 24"}" aria-hidden="true">${body}</svg>`;
   const ICON = {
-    home: svg('<path d="M4 11.5 12 5l8 6.5V19H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'),
-    settings: svg('<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g><g fill="currentColor"><rect x="13" y="5" width="3" height="4" rx="1"/><rect x="7" y="10" width="3" height="4" rx="1"/><rect x="14" y="15" width="3" height="4" rx="1"/></g>'),
-    back: svg('<path d="M9 6 5 10l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10h9a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
-    up: svg('<path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    down: svg('<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    left: svg('<path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    right: svg('<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    pgup: svg('<path d="M6 13l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    pgdn: svg('<path d="M6 5l6 6 6-6M6 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    shift: svg('<path d="M12 4 5 12h4v7h6v-7h4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'),
-    variable: svg('<rect x="10" y="5" width="11" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="15.5" y="16" font-size="10" text-anchor="middle" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><path d="M3 9h5M6 7l2 2-2 2M8 15H3M5 13l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'),
-    catalog: svg('<path d="M12 7c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5zM12 7v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'),
-    tools: svg('<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.6"/></g>'),
-    del: svg('<path d="M8 5h12v14H8l-6-7z" fill="currentColor"/><path d="M11 9l6 6M17 9l-6 6" stroke="#5b5f63" stroke-width="2.2" stroke-linecap="round"/>'),
-    format: svg('<path d="M5 9a8 8 0 0 1 14 0M19 15a8 8 0 0 1-14 0" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5v4h-4M5 19v-4h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>'),
+    home: svg('<path d="M4.5 12 12 5.5l7.5 6.5v6.5h-15z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>'),
+    settings: svg('<g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></g><g fill="currentColor"><rect x="13" y="5.6" width="2.6" height="3.8" rx=".6"/><rect x="7.5" y="10.1" width="2.6" height="3.8" rx=".6"/><rect x="15.5" y="14.6" width="2.6" height="3.8" rx=".6"/></g>'),
+    back: svg('<path d="M9 5.5 5.5 9 9 12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9h8.5a4.75 4.75 0 0 1 0 9.5H9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'),
+    up: svg('<path d="M7.5 14.5 12 9l4.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    down: svg('<path d="M7.5 9.5 12 15l4.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    left: svg('<path d="M14.5 7.5 9 12l5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    right: svg('<path d="M9.5 7.5 15 12l-5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    pgup: svg('<path d="M7 12.5l5-5 5 5M7 17l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    pgdn: svg('<path d="M7 7l5 5 5-5M7 11.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    shift: svg('<path d="M12 3.5 4.8 11.3h4.1v8.2h6.2v-8.2h4.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'),
+    variable: svg('<rect x="10.2" y="4.5" width="10.5" height="15" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="15.5" y="16.3" font-size="11" text-anchor="middle" font-style="italic" font-family="Times New Roman,Georgia,serif" fill="currentColor">x</text><path d="M2.8 9.2h5.4M6.4 7.4l1.9 1.8-1.9 1.8M8.2 14.8H2.8M4.7 13l-1.9 1.8 1.9 1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    fx: svg('<text x="1.5" y="17.5" font-size="15" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif" fill="currentColor">f</text><text x="7" y="17.5" font-size="11" font-family="Arial Narrow,Arial,sans-serif" fill="currentColor">(</text><text x="14.5" y="17.5" font-size="12" text-anchor="middle" font-style="italic" font-family="Times New Roman,Georgia,serif" fill="currentColor">x</text><text x="19" y="17.5" font-size="11" font-family="Arial Narrow,Arial,sans-serif" fill="currentColor">)</text>'),
+    catalog: svg('<path d="M12 7.2c-2.2-1.4-5-1.8-8-1.3v11.8c3-.5 5.8-.1 8 1.3 2.2-1.4 5-1.8 8-1.3V5.9c-3-.5-5.8-.1-8 1.3zM12 7.2v11.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
+    tools: svg('<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.2" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="18.8" cy="12" r="2.4"/></g>'),
   };
   const BX = '<span class="bx"></span>';
   const BO = '<span class="bx o"></span>';
+  // key faces drawn as SVG so the glyphs match the fx-991CW key art
+  const kf = (body, vb) => `<svg class="kf" viewBox="${vb || "0 0 40 40"}" aria-hidden="true">${body}</svg>`;
+  const FACE = {
+    x: kf('<text x="20" y="28" font-size="26" text-anchor="middle" font-style="italic" font-family="Times New Roman,Georgia,serif" fill="currentColor">x</text>'),
+    frac: kf('<rect x="11" y="8" width="18" height="9" fill="currentColor"/><rect x="8" y="19.5" width="24" height="2.6" fill="currentColor"/><rect x="12.2" y="25" width="15.6" height="7.6" fill="none" stroke="currentColor" stroke-width="2.4"/>'),
+    sqrt: kf('<path d="M5 23.5l3.5-1.6 4.6 9.1 5.6-21h18.3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="21.5" y="15" width="13" height="13" fill="currentColor"/>'),
+    pow: kf('<rect x="7" y="16" width="17" height="17" fill="currentColor"/><rect x="27" y="7.5" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/>'),
+    sq: kf('<rect x="7" y="16" width="17" height="17" fill="currentColor"/><text x="30.5" y="17" font-size="14" font-weight="700" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" fill="currentColor">2</text>'),
+    logab: kf('<text x="1.5" y="26" font-size="14.5" font-weight="700" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif" fill="currentColor" textLength="20" lengthAdjust="spacingAndGlyphs">log</text><rect x="22.5" y="20" width="5" height="6" fill="currentColor"/><rect x="29.5" y="12" width="7.5" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/>'),
+    e10: kf('<text x="2" y="28" font-size="18" font-weight="700" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif" fill="currentColor" textLength="30" lengthAdjust="spacingAndGlyphs">×10</text><rect x="34.5" y="9" width="7" height="7" fill="currentColor"/>', "0 0 44 40"),
+    format: kf('<path d="M9 15.5a17 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M39 10.5v5.5h-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="24" y="24.6" font-size="10.5" font-weight="800" text-anchor="middle" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif" fill="currentColor" textLength="34" lengthAdjust="spacingAndGlyphs">FORMAT</text><path d="M39 29a17 15 0 0 1 -30 0" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 34v-5.5h5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>', "0 0 48 40"),
+    del: kf('<path d="M13 9h22a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H13L3 20z" fill="currentColor"/><path d="M17 14l11 12M28 14L17 26" stroke="#55595d" stroke-width="3.4" stroke-linecap="round"/>'),
+  };
+  // gold SHIFT legends that are pictures rather than text
+  const sls = (body, vb) => `<svg class="sls" viewBox="${vb}" aria-hidden="true">${body}</svg>`;
+  const LEGEND = {
+    mixed: sls('<rect x="0.5" y="6" width="5" height="5" fill="currentColor"/><rect x="8" y="1" width="9" height="5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7" y="7.6" width="11" height="1.6" fill="currentColor"/><rect x="8" y="10.6" width="9" height="5" fill="none" stroke="currentColor" stroke-width="1.4"/>', "0 0 19 17"),
+    root: sls('<rect x="0.5" y="1" width="5" height="5" fill="currentColor"/><path d="M2 10.5l2-1 2.6 5.5 3.4-12.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="12" y="7" width="7" height="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/>', "0 0 21 17"),
+    inv: sls('<rect x="0.5" y="7" width="7" height="7" fill="currentColor"/><text x="9" y="7.5" font-size="8.5" font-weight="700" font-family="Arial Narrow,Arial,sans-serif" fill="currentColor">−1</text>', "0 0 20 16"),
+  };
 
   // ------------------------------------------------------------------ keys
   // main / sh are actions: "tok:<token>", "tpl:<template>", or a command name
   const NAV_KEYS = [
-    { id: "on", label: "ON", face: "", col: 1, row: 1, main: "on", cls: "k-sys k-on" },
+    { id: "on", label: "ON", face: '<i class="on-notch"></i>', col: 1, row: 1, main: "on", cls: "k-sys k-on" },
     { id: "home", label: "HOME", face: ICON.home, col: 2, row: 1, main: "home", cls: "k-sys" },
     { id: "settings", label: "SETTINGS", face: ICON.settings, col: 1, row: 2, main: "settings", cls: "k-sys" },
     { id: "back", label: "", face: ICON.back, col: 2, row: 2, main: "back", cls: "k-sys" },
-    { id: "up", face: ICON.up, col: 4, row: 1, main: "up", cls: "k-dpad" },
-    { id: "left", face: ICON.left, col: 3, row: 2, main: "left", cls: "k-dpad" },
-    { id: "ok", face: "OK", col: 4, row: 2, main: "ok", cls: "k-dpad k-ok" },
-    { id: "right", face: ICON.right, col: 5, row: 2, main: "right", cls: "k-dpad" },
-    { id: "down", face: ICON.down, col: 4, row: 3, main: "down", cls: "k-dpad" },
-    { id: "pgup", face: ICON.pgup, col: 6, row: 1, main: "pgup", cls: "k-pill k-pill-top" },
-    { id: "pgdn", face: ICON.pgdn, col: 6, row: 2, main: "pgdn", cls: "k-pill k-pill-bot" },
-    { id: "shift", label: "SHIFT", labelCls: "gold", face: ICON.shift, col: 1, row: 3, main: "shift", cls: "k-sys k-shift" },
-    { id: "variable", label: "VARIABLE", face: ICON.variable, col: 2, row: 3, main: "variable", cls: "k-sys" },
-    { id: "function", label: "FUNCTION", face: 'f<small>(<i>x</i>)</small>', col: 3, row: 3, main: "function", cls: "k-sys k-fx" },
-    { id: "catalog", label: "CATALOG", face: ICON.catalog, col: 5, row: 3, main: "catalog", cls: "k-sys" },
-    { id: "tools", label: "TOOLS", face: ICON.tools, col: 6, row: 3, main: "tools", cls: "k-sys" },
+    { id: "up", face: ICON.up, dpad: [2, 1], main: "up", cls: "k-dpad" },
+    { id: "left", face: ICON.left, dpad: [1, 2], main: "left", cls: "k-dpad" },
+    { id: "ok", face: '<span class="ok-txt">OK</span>', dpad: [2, 2], main: "ok", cls: "k-dpad k-ok" },
+    { id: "right", face: ICON.right, dpad: [3, 2], main: "right", cls: "k-dpad" },
+    { id: "down", face: ICON.down, dpad: [2, 3], main: "down", cls: "k-dpad" },
+    { id: "pgup", face: ICON.pgup, pill: true, main: "pgup", cls: "k-pill" },
+    { id: "pgdn", face: ICON.pgdn, pill: true, main: "pgdn", cls: "k-pill" },
+    { id: "shift", label: "SHIFT", labelCls: "gold", face: ICON.shift, col: 1, row: 3, main: "shift", cls: "k-fn k-shift" },
+    { id: "variable", label: "VARIABLE", face: ICON.variable, col: 2, row: 3, main: "variable", cls: "k-fn" },
+    { id: "function", label: "FUNCTION", face: ICON.fx, col: 3, row: 3, main: "function", cls: "k-fn" },
+    { id: "catalog", label: "CATALOG", face: ICON.catalog, col: 5, row: 3, main: "catalog", cls: "k-fn" },
+    { id: "tools", label: "TOOLS", face: ICON.tools, col: 6, row: 3, main: "tools", cls: "k-fn" },
   ];
   const SCI_KEYS = [
     [
-      { id: "x", face: '<i class="serif">x</i>', sl: "QR", main: "tok:var:x", sh: "qr" },
-      { id: "frac", face: `<span class="ffrac">${BX}<b></b>${BO}</span>`, sl: `${BX}<span class="ffrac s">${BO}<b></b>${BO}</span>`, main: "tpl:frac", sh: "tpl:mixed" },
-      { id: "sqrt", face: `√${BX}`, sl: `<sup>${BX}</sup>√${BO}`, main: "tpl:sqrt", sh: "tpl:root" },
-      { id: "pow", face: `${BX}<sup>${BO}</sup>`, sl: `${BX}<sup>−1</sup>`, main: "tpl:pow", sh: "tok:inv" },
-      { id: "sq", face: `${BX}<sup>2</sup>`, sl: "log", main: "tok:sq", sh: "tok:log(" },
-      { id: "logab", face: `<small>log</small><sub>${BX}</sub>${BO}`, sl: "ln", main: "tpl:logab", sh: "tok:ln(" },
+      { id: "x", face: FACE.x, sl: "QR", main: "tok:var:x", sh: "qr" },
+      { id: "frac", face: FACE.frac, sl: LEGEND.mixed, main: "tpl:frac", sh: "tpl:mixed" },
+      { id: "sqrt", face: FACE.sqrt, sl: LEGEND.root, main: "tpl:sqrt", sh: "tpl:root" },
+      { id: "pow", face: FACE.pow, sl: LEGEND.inv, main: "tpl:pow", sh: "tok:inv" },
+      { id: "sq", face: FACE.sq, sl: "log", main: "tok:sq", sh: "tok:log(" },
+      { id: "logab", face: FACE.logab, sl: "ln", main: "tpl:logab", sh: "tok:ln(" },
     ],
     [
       { id: "ans", face: "Ans", main: "tok:Ans" },
@@ -78,7 +97,7 @@
       { id: "7", face: "7", sl: "<i>π</i>", main: "tok:7", sh: "tok:pi" },
       { id: "8", face: "8", sl: "<i>e</i>", main: "tok:8", sh: "tok:e" },
       { id: "9", face: "9", sl: "<i>i</i>", main: "tok:9", sh: "tok:i" },
-      { id: "del", face: ICON.del, sl: "INS", main: "del", sh: "ins", cls: "k-del" },
+      { id: "del", face: FACE.del, sl: "INS", main: "del", sh: "ins", cls: "k-del" },
       { id: "ac", face: "AC", sl: "OFF", main: "ac", sh: "off" },
     ],
     [
@@ -92,14 +111,14 @@
       { id: "1", face: "1", sl: "D", main: "tok:1", sh: "tok:var:D" },
       { id: "2", face: "2", sl: "E", main: "tok:2", sh: "tok:var:E" },
       { id: "3", face: "3", sl: "F", main: "tok:3", sh: "tok:var:F" },
-      { id: "add", face: "+", sl: "°′″", main: "tok:+", sh: "tok:dms" },
+      { id: "add", face: "+", sl: "°’”", main: "tok:+", sh: "tok:dms" },
       { id: "sub", face: "−", sl: "(−)", main: "tok:-", sh: "tok:neg" },
     ],
     [
       { id: "0", face: "0", sl: "<i>x</i>", main: "tok:0", sh: "tok:var:x" },
-      { id: "dot", face: "•", sl: "<i>y</i>", main: "tok:.", sh: "tok:var:y" },
-      { id: "e10", face: `×10<sup>${BX}</sup>`, sl: "<i>z</i>", main: "tpl:e10", sh: "tok:var:z", cls: "k-small" },
-      { id: "format", face: `<span class="fmt">${ICON.format}<b>FORMAT</b></span>`, main: "format", cls: "k-format" },
+      { id: "dot", face: '<span class="dotf"></span>', sl: "<i>y</i>", main: "tok:.", sh: "tok:var:y" },
+      { id: "e10", face: FACE.e10, sl: "<i>z</i>", main: "tpl:e10", sh: "tok:var:z", cls: "k-e10" },
+      { id: "format", face: FACE.format, main: "format", cls: "k-format" },
       { id: "exe", face: "EXE", sl: "≈", main: "exe", sh: "approx", cls: "k-small" },
     ],
   ];
@@ -820,10 +839,16 @@
           (k.label !== undefined ? `<span class="klabel ${k.labelCls || ""}">${k.label}</span>` : sl) +
           `<button type="button" class="key ${k.cls || ""}" data-key="${k.id}" aria-label="${k.id}"><span class="face">${k.face}</span></button></div>`;
       };
+      const btn = (k) => `<button type="button" class="key ${k.cls || ""}" data-key="${k.id}" aria-label="${k.id}"><span class="face">${k.face}</span></button>`;
       const nav = document.getElementById("navKeys");
-      nav.innerHTML = '<div class="dpad-bg" aria-hidden="true"><i></i><i></i></div><div class="pill-bg" aria-hidden="true"></div>' +
-        NAV_KEYS.map((k) => keyHTML(k, "nav-" + k.id)).join("");
-      document.getElementById("sciKeys").innerHTML = SCI_KEYS.map((row) => row.map((k) => keyHTML(Object.assign({ cls: "k-sci" }, k, { cls: "k-sci " + (k.cls || "") }))).join("")).join("");
+      const dpadKeys = NAV_KEYS.filter((k) => k.dpad);
+      const pillKeys = NAV_KEYS.filter((k) => k.pill);
+      nav.innerHTML = NAV_KEYS.filter((k) => !k.dpad && !k.pill).map((k) => keyHTML(k, "nav-" + k.id)).join("") +
+        '<div class="dpad"><i class="dp-v"></i><i class="dp-h"></i>' +
+        dpadKeys.map((k) => `<div class="dkc" style="grid-column:${k.dpad[0]};grid-row:${k.dpad[1]}">${btn(k)}</div>`).join("") +
+        "</div>" +
+        `<div class="pill">${pillKeys.map(btn).join("")}</div>`;
+      document.getElementById("sciKeys").innerHTML = SCI_KEYS.map((row) => row.map((k) => keyHTML(Object.assign({}, k, { cls: "k-sci " + (k.cls || "") }))).join("")).join("");
       document.getElementById("numKeys").innerHTML = NUM_KEYS.map((row) => row.map((k) => keyHTML(Object.assign({}, k, { cls: "k-num " + (k.cls || "") }))).join("")).join("");
 
       const keys = document.getElementById("keys");
@@ -935,9 +960,37 @@
       }
     },
 
+    // Key size follows the space really left for the keypad, so nothing overlaps the LCD on any phone.
+    fitKeys() {
+      const root = document.documentElement;
+      const calc = document.getElementById("calc");
+      const keys = document.getElementById("keys");
+      const width = calc.clientWidth - parseFloat(getComputedStyle(calc).paddingLeft) * 2;
+      const maxByWidth = Math.min((width / 5) * 0.84, ((width / 6) * 0.8) / 0.8, 70);
+      let kh = maxByWidth;
+      for (let pass = 0; pass < 4; pass++) {
+        root.style.setProperty("--kh", kh.toFixed(2) + "px");
+        const avail = keys.clientHeight;
+        const style = getComputedStyle(keys);
+        const gaps = parseFloat(style.rowGap || style.gap || 0) * (keys.children.length - 1) + parseFloat(style.paddingTop);
+        const need = Array.from(keys.children).reduce((sum, el) => sum + el.getBoundingClientRect().height, 0) + gaps;
+        if (!avail || need <= avail + 0.5) break;
+        kh = Math.max(28, kh * (avail - gaps) / (need - gaps) - 0.3);
+      }
+    },
+
     start() {
       document.getElementById("version").textContent = "v" + APP_VERSION;
       this.buildKeypad();
+      this.fitKeys();
+      let fitTimer = null;
+      const refit = () => {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(() => this.fitKeys(), 60);
+      };
+      window.addEventListener("resize", refit);
+      window.addEventListener("orientationchange", refit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.fitKeys());
       this.bindKeyboard();
       this.bindInstall();
       this.apps.launch(this.state.app || "calc", true);

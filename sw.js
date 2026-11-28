@@ -1,5 +1,5 @@
 /* Offline cache for fx-Web CW. Bump VERSION on every release. */
-const VERSION = "fxweb-2.0.0";
+const VERSION = "fxweb-2.0.1";
 const ASSETS = [
   "./",
   "./index.html",

@@ -1,4 +1,4 @@
-# fx-Web CW — kalkulator saintifik gaya fx-991CW (v2.0.0)
+# fx-Web CW — kalkulator saintifik gaya fx-991CW (v2.0.1)
 
 Kalkulator saintifik web yang meniru susun atur dan cara kerja **fx-991CW (ClassWiz CW)**: skrin HOME dengan app,
 kekunci SETTINGS / VARIABLE / FUNCTION / CATALOG / TOOLS / FORMAT, D-pad dengan OK, dan paparan Natural Textbook.
