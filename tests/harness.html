@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Dev harness: shows the app at phone size and replays key actions from the URL hash.
+     Example: tests/harness.html#insert:1,insert:/,insert:3,eq  -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; background: #000; }
+    iframe { border: 0; width: var(--w, 390px); height: var(--h, 844px); display: block; }
+  </style>
+</head>
+<body>
+  <iframe id="app" src="../index.html"></iframe>
+  <script>
+    const size = new URLSearchParams(location.search);
+    if (size.get("w")) document.documentElement.style.setProperty("--w", size.get("w") + "px");
+    if (size.get("h")) document.documentElement.style.setProperty("--h", size.get("h") + "px");
+  </script>
+  <script>
+    const frame = document.getElementById("app");
+    frame.addEventListener("load", () => {
+      const win = frame.contentWindow;
+      win.localStorage.clear();
+      const actions = decodeURIComponent(location.hash.slice(1)).split(",").filter(Boolean);
+      const step = () => {
+        const a = actions.shift();
+        if (!a) return;
+        win.fxWeb.press(a);
+        setTimeout(step, 10);
+      };
+      setTimeout(step, 50);
+    });
+  </script>
+</body>
+</html>
