@@ -1,11 +1,14 @@
-/* Offline cache for fx-Web Calculator. Bump VERSION on every release. */
-const VERSION = "fxweb-1.0.0";
+/* Offline cache for fx-Web CW. Bump VERSION on every release. */
+const VERSION = "fxweb-2.0.0";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
-  "./js/engine.js",
-  "./js/app.js",
+  "./js/cw-math.js",
+  "./js/cw-format.js",
+  "./js/cw-editor.js",
+  "./js/cw-ui.js",
+  "./js/cw-apps.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

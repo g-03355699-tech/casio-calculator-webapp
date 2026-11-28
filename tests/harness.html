@@ -1,32 +1,52 @@
 <!doctype html>
-<!-- Dev harness: shows the app at phone size and replays key actions from the URL hash.
-     Example: tests/harness.html#insert:1,insert:/,insert:3,eq  -->
+<!-- Dev harness: shows the app at phone size and replays key presses from the URL hash.
+     Keys are key ids ("7", "frac", "sin", "exe", "shift", "home", "down", "ok") or actions ("tok:7").
+     Example: tests/harness.html#7,frac,3,exe
+     After the replay, the LCD text and any script errors are copied into #out (read it with --dump-dom). -->
 <html>
 <head>
   <meta charset="utf-8">
   <style>
     html, body { margin: 0; background: #000; }
     iframe { border: 0; width: var(--w, 390px); height: var(--h, 844px); display: block; }
+    #out { display: none; }
   </style>
 </head>
 <body>
   <iframe id="app" src="../index.html"></iframe>
+  <pre id="out"></pre>
   <script>
     const size = new URLSearchParams(location.search);
     if (size.get("w")) document.documentElement.style.setProperty("--w", size.get("w") + "px");
     if (size.get("h")) document.documentElement.style.setProperty("--h", size.get("h") + "px");
-  </script>
-  <script>
     const frame = document.getElementById("app");
+    const out = document.getElementById("out");
+    const errors = [];
+    let cleared = false;
     frame.addEventListener("load", () => {
       const win = frame.contentWindow;
-      win.localStorage.clear();
-      const actions = decodeURIComponent(location.hash.slice(1)).split(",").filter(Boolean);
+      win.addEventListener("error", (e) => errors.push(String(e.message)));
+      if (!cleared && !size.get("keep")) {
+        cleared = true;
+        win.localStorage.clear();
+        win.location.reload();
+        return;
+      }
+      const actions = decodeURIComponent(location.hash.slice(1)).split(",").map((s) => s.trim()).filter(Boolean);
       const step = () => {
         const a = actions.shift();
-        if (!a) return;
-        win.fxWeb.press(a);
-        setTimeout(step, 10);
+        if (!a) {
+          const scr = win.document.getElementById("screen");
+          const status = win.document.getElementById("status");
+          out.textContent = JSON.stringify({ status: status.innerText, screen: scr.innerText, errors });
+          return;
+        }
+        try {
+          win.fxWeb.press(a);
+        } catch (e) {
+          errors.push(a + ": " + e.message);
+        }
+        setTimeout(step, 5);
       };
       setTimeout(step, 50);
     });

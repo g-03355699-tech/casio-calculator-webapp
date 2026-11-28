@@ -1,20 +1,43 @@
 {
-  "name": "fx-Web Calculator",
-  "short_name": "fx-Calc",
-  "description": "Kalkulator saintifik gaya Casio ClassWiz yang berfungsi luar talian.",
+  "name": "fx-Web CW Calculator",
+  "short_name": "fx-Web CW",
+  "description": "Kalkulator saintifik gaya fx-991CW dengan app HOME, berfungsi luar talian.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "fullscreen"],
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
   "orientation": "portrait",
-  "background_color": "#1f2124",
-  "theme_color": "#1f2124",
+  "background_color": "#111214",
+  "theme_color": "#111214",
   "lang": "ms",
-  "categories": ["education", "utilities", "productivity"],
+  "categories": [
+    "education",
+    "utilities",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "version": "2.0.0"
 }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>fx-Web Calculator</title>
-  <meta name="description" content="Kalkulator saintifik gaya Casio ClassWiz. Boleh dipasang di iOS dan Android, berfungsi luar talian.">
-  <meta name="theme-color" content="#1f2124">
+  <title>fx-Web CW · Kalkulator Saintifik</title>
+  <meta name="description" content="Kalkulator saintifik gaya fx-991CW (ClassWiz CW): HOME apps, Statistik, Taburan, Persamaan, Kompleks, Base-N, Matriks, Vektor dan banyak lagi. Boleh dipasang di iOS dan Android, berfungsi luar talian.">
+  <meta name="theme-color" content="#111214">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
 
@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="fx-Calc">
+  <meta name="apple-mobile-web-app-title" content="fx-Web CW">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -22,72 +22,37 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="calc" id="calc" aria-label="Kalkulator saintifik">
+  <main class="calc" id="calc" aria-label="Kalkulator saintifik fx-Web CW">
     <header class="brand">
       <div class="brand-left">
         <span class="logo">fx-WEB</span>
-        <span class="model">991 <em>ClassWiz style</em></span>
+        <span class="model">fx-991CW style</span>
       </div>
-      <button class="install-chip" id="installChip" hidden>Pasang</button>
-      <div class="solar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="install-chip" id="installChip" type="button" hidden>Pasang</button>
+      <div class="solar" aria-hidden="true"></div>
     </header>
 
-    <section class="lcd" id="lcd" aria-live="polite">
-      <div class="indicators">
-        <span id="indShift" class="ind">S</span>
-        <span id="indMem" class="ind">M</span>
-        <span id="indMode" class="ind on">D</span>
-        <span id="indFrac" class="ind">a/b</span>
-        <span id="indEng" class="ind">ENG</span>
-        <span class="ind-spacer"></span>
-        <span id="indHist" class="ind">▲</span>
+    <section class="lcd-frame">
+      <div class="lcd" id="lcd" aria-live="polite">
+        <div class="status" id="status"></div>
+        <div class="screen" id="screen"></div>
       </div>
-      <div class="input" id="input"></div>
-      <div class="result" id="result"></div>
+      <div class="series">CW&nbsp;EDITION <span id="version"></span></div>
     </section>
 
-    <section class="keys" id="keys"></section>
+    <section class="keys" id="keys">
+      <div class="nav-keys" id="navKeys"></div>
+      <div class="sci-keys" id="sciKeys"></div>
+      <div class="num-keys" id="numKeys"></div>
+    </section>
   </main>
-
-  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-  <aside class="sheet" id="sheet" aria-hidden="true">
-    <div class="sheet-grip"></div>
-    <div class="sheet-head">
-      <h2>Sejarah</h2>
-      <button class="link" id="clearHistory">Kosongkan</button>
-    </div>
-    <ul class="history" id="history"></ul>
-
-    <div class="sheet-head"><h2>Tetapan</h2></div>
-    <div class="settings">
-      <div class="row">
-        <span>Unit sudut</span>
-        <div class="seg" id="modeSeg">
-          <button data-mode="DEG">DEG</button>
-          <button data-mode="RAD">RAD</button>
-          <button data-mode="GRA">GRA</button>
-        </div>
-      </div>
-      <label class="row">
-        <span>Getaran kekunci (Android)</span>
-        <input type="checkbox" id="hapticToggle">
-      </label>
-      <div class="row install-row" id="installRow">
-        <span id="installText">Pasang ke skrin utama untuk guna seperti app sebenar.</span>
-        <button class="btn" id="installBtn" hidden>Pasang</button>
-      </div>
-      <p class="ios-hint" id="iosHint" hidden>
-        iPhone/iPad: buka di <b>Safari</b>, tekan butang <b>Kongsi</b> <span class="share-icon">⬆︎</span>,
-        kemudian pilih <b>Tambah ke Skrin Utama</b>.
-      </p>
-      <p class="about">fx-Web Calculator · berfungsi luar talian · <span id="version"></span><br>
-        Reka bentuk diilhamkan oleh Casio ClassWiz. Bukan produk rasmi Casio.</p>
-    </div>
-  </aside>
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="js/engine.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/cw-math.js"></script>
+  <script src="js/cw-format.js"></script>
+  <script src="js/cw-editor.js"></script>
+  <script src="js/cw-ui.js"></script>
+  <script src="js/cw-apps.js"></script>
 </body>
 </html>
